@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set nama = ['Kebersihan','Tempat Sampah','Keamanan','Penataan','Tempat Duduk','Keteduhan','Ketenangan','Parkir'] %}
+{% block lebar %}lebar{% endblock %}
+{% block atas %}
+<header class="layar">
+  <img src="{{ url_for('static', filename='taman.png') }}" alt="Tulisan Taman Riyadhah di depan pepohonan rindang">
+  <div class="judul">
+    <h1>Klasifikasi kepuasan masyarakat terhadap Taman Riyadhah</h1>
+    <p>Nilai 8 aspek taman, lalu metode Naive Bayes mengelompokkan jawaban Anda.</p>
+    <a class="btn" href="/kuesioner">Mulai isi kuesioner</a>
+  </div>
+</header>
+{% endblock %}
+{% block isi %}
+<dl class="stats">
+  <div><dd>{{ n }}</dd><dt>Responden tercatat</dt></div>
+  <div><dd>8</dd><dt>Aspek dinilai (skala 1–5)</dt></div>
+  <div><dd>{% if trained and trained[1] is not none %}{{ "%.1f"|format(trained[1]*100) }}%{% else %}Belum ada{% endif %}</dd><dt>Akurasi uji silang</dt></div>
+  <div><dd>{% if trained %}{{ "%.1f"|format(trained[2]*100) }}%{% else %}Belum ada{% endif %}</dd><dt>Akurasi tebakan mayoritas</dt></div>
+</dl>
+
+<section class="panel dua">
+  <div><h2>Tentang penelitian</h2>
+  <p>Taman Riyadhah merupakan ruang terbuka publik di Kota Lhokseumawe yang menjadi sarana beristirahat dan berinteraksi masyarakat. Penelitian ini bertujuan menganalisis tingkat kepuasan masyarakat terhadap taman tersebut berdasarkan delapan aspek menggunakan algoritma Naive Bayes, sebagai bahan pertimbangan peningkatan kualitas fasilitas.</p></div>
+  <div><h2>Sumber data</h2>
+  <p>Data penelitian diperoleh melalui kuesioner yang diisi oleh masyarakat yang pernah berkunjung ke Taman Riyadhah, mencakup delapan aspek penilaian dan tingkat kepuasan secara keseluruhan. Jurnal ilmiah digunakan sebagai landasan teori serta rujukan dalam penerapan algoritma Naive Bayes. Identitas nama responden tidak diminta, dan seluruh data hanya digunakan untuk keperluan akademik.</p></div>
+</section>
+
+<h2>Cara kerjanya</h2>
+<ol class="kartu tiga">
+  <li><h3>Isi kuesioner</h3><p>Pilih nilai 1 (sangat tidak setuju) sampai 5 (sangat setuju).</p></li>
+  <li><h3>Model menghitung</h3><p>Categorical Naive Bayes menghitung peluang tiap kelompok kepuasan.</p></li>
+  <li><h3>Lihat hasil</h3><p>Tidak Puas, Cukup, atau Puas, beserta aspek yang Anda nilai rendah.</p></li>
+</ol>
+
+<h2>Delapan aspek yang dinilai</h2>
+<ul class="kartu empat">{% for i in items %}<li><h3>{{ nama[loop.index0] }}</h3><p>{{ i }}</p></li>{% endfor %}</ul>
+{% if n %}<h2>Grafik hasil</h2>{% endif %}
+{% if n %}
+<section class="charts">
+  <figure><figcaption>Sebaran kepuasan</figcaption><canvas id="dist"></canvas></figure>
+  <figure><figcaption>Rata-rata nilai tiap aspek (1 sampai 5)</figcaption><canvas id="avg"></canvas></figure>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+new Chart(dist,{type:'doughnut',data:{labels:{{ classes|tojson }},datasets:[{data:{{ dist|tojson }},backgroundColor:['#c4553b','#e9b949','#2f6b4f']}]}});
+new Chart(avg,{type:'bar',data:{labels:['Kebersihan','Tempat Sampah','Keamanan','Penataan','Tempat Duduk','Keteduhan','Ketenangan','Parkir'],datasets:[{label:'Rata-rata',data:{{ avg|tojson }},backgroundColor:'#2f6b4f'}]},
+ options:{scales:{y:{min:0,max:5}},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>{{ items|tojson }}[c[0].dataIndex]}}}}});
+</script>
+{% endif %}
+{% endblock %}
