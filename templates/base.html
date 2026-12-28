@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kepuasan Taman Riyadhah</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<nav><a class="brand" href="/">Taman Riyadhah</a><a href="/">Beranda</a><a href="/kuesioner">Isi kuesioner</a></nav>
+{% block atas %}{% endblock %}
+<main class="{% block lebar %}{% endblock %}">{% block isi %}{% endblock %}</main>
+<footer>Tugas Rekayasa Perangkat Lunak. Lokasi: Taman Riyadhah, Lhokseumawe.</footer>
+</body></html>
