@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block isi %}
+<h1>Kuesioner pengunjung</h1>
+<p>Isi sesuai pengalaman Anda. Nama tidak diminta; jawaban dipakai untuk tugas kuliah.</p>
+<p><p>Keterangan nilai: 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Cukup Setuju, 4 = Setuju, 5 = Sangat Setuju.</p></p>
+{% if error %}<p class="note" role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+  <div class="row">{% for name, opts in choices.items() %}
+    <label>{{ {'usia':'Usia','gender':'Jenis kelamin','frekuensi':'Seberapa sering berkunjung'}[name] }}
+      <select name="{{ name }}" required><option value="">Pilih</option>
+      {% for o in opts %}<option {% if form.get(name)==o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+  {% endfor %}</div>
+  {% for text in items + ['Secara keseluruhan, saya puas dengan Taman Riyadhah'] %}
+    {% set key = 'y' if loop.last else 'x' ~ loop.index %}
+    <fieldset><legend>{{ text }}</legend>
+    {% for v in '12345' %}<label><input type="radio" name="{{ key }}" value="{{ v }}" required {% if form.get(key)==v %}checked{% endif %}><span>{{ v }}</span></label>{% endfor %}
+    </fieldset>
+  {% endfor %}
+  <p id="progress" aria-live="polite"></p>
+  <label>Apa yang perlu diperbaiki di taman ini? (boleh dikosongkan)
+    <textarea name="saran" maxlength="500">{{ form.get('saran','') }}</textarea></label>
+  <button class="btn">Kirim jawaban</button>
+</form>
+<script>
+const form=document.querySelector('form');
+const show=()=>progress.textContent=form.querySelectorAll('[type=radio]:checked').length+' dari 9 pernyataan terisi';
+form.addEventListener('change',show); show();
+</script>
+{% endblock %}
