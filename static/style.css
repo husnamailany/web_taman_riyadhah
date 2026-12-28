@@ -1,0 +1,47 @@
+:root{--daun:#1f4d3a;--teduh:#2f6b4f;--kabut:#eef4ec;--bunga:#e9b949;--teks:#17261e;--putih:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kabut);color:var(--teks);font:17px/1.6 'Nunito Sans',sans-serif}
+h1,h2,.brand,dd,.verdict{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0 .4em}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap;padding:1rem 5%;background:var(--daun)}
+nav a{color:var(--putih);text-decoration:none}.brand{margin-right:auto;font-size:1.25rem}
+main{max-width:860px;margin:auto;padding:1.5rem 1.2rem}
+.hero{background:radial-gradient(circle at 92% -5%,#6fa06b 0 90px,transparent 91px),radial-gradient(circle at 75% -12%,#4d865c 0 100px,transparent 101px),radial-gradient(circle at 103% 30%,#2f6b4f 0 100px,transparent 101px),var(--daun);color:var(--putih);padding:4.5rem 2rem 2rem;border-radius:48% 48% 14px 14px/70px 70px 14px 14px}
+.hero p{max-width:34rem}
+.btn{display:inline-block;background:var(--bunga);color:var(--teks);border:0;border-radius:99px;padding:.75rem 1.6rem;font:700 1rem 'Nunito Sans',sans-serif;text-decoration:none;cursor:pointer;margin-top:1rem}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;border-bottom:2px solid var(--teduh);padding:.5rem 0 1rem}
+dd{margin:0;font-size:2rem;color:var(--daun)}
+.note{border-left:5px solid var(--bunga);background:var(--putih);padding:.8rem 1rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+figure{margin:0;background:var(--putih);padding:1rem;border-radius:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:1rem}.row label{flex:1 1 200px}
+select,textarea{display:block;width:100%;padding:.6rem;font:inherit;border:1px solid var(--teduh);border-radius:8px}
+fieldset{border:0;border-bottom:1px solid #b9ccbc;padding:1rem 0;margin:0;display:flex;gap:.6rem}
+legend{font-weight:700;float:left;width:100%}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--teduh);border-radius:50% 50% 50% 6px;background:var(--putih)}
+input:checked+span{background:var(--daun);color:var(--putih)}
+input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid var(--bunga);outline-offset:2px}
+.verdict{font-size:3rem;color:var(--daun);margin:0}
+.bar{display:block}progress{width:100%;accent-color:var(--teduh)}
+footer{text-align:center;padding:2rem 1rem;font-size:.9rem}
+.foto{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}
+.foto+.hero{background:var(--daun);border-radius:0 0 14px 14px;padding:1.5rem 2rem 2rem;border-top:6px solid var(--bunga)}
+
+main.lebar{max-width:1140px}
+.layar{position:relative;height:calc(100vh - 62px);min-height:480px}
+.layar img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.judul{position:absolute;inset:auto 0 0;padding:4rem 6% 1.8rem;color:#fff;background:linear-gradient(transparent,rgba(15,45,32,.92) 45%)}
+.judul h1{font-size:clamp(1.5rem,3vw,2.3rem);max-width:40rem;margin:0}
+.judul p{margin:.4rem 0 0}.judul .btn{margin-top:.6rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;border:0;padding:0}
+.stats div,.panel,.kartu li{background:#fff;border:1px solid #d5e2d6;border-radius:12px;padding:1rem}
+.stats dd{font-size:1.35rem}.stats dt{font-size:.85rem}
+h2{font-size:1.35rem;margin:2rem 0 .7rem}h3{margin:0 0 .3rem;font-size:1rem;color:var(--teduh)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1.2rem}.dua h2{margin:0}
+.kartu{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}.kartu p{margin:0;font-size:.95rem}
+.tiga{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.empat{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+@media(max-width:700px){.layar{height:auto;min-height:0}.layar img{height:auto}.judul{position:static;background:var(--daun);padding:1.2rem}}
+@media(min-width:900px){.empat{grid-template-columns:repeat(4,1fr)}}
