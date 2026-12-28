@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block isi %}
+<h1>Jawaban Anda tersimpan</h1>
+{% if result %}
+  <p>Menurut model, penilaian Anda masuk kelompok:</p>
+  <p class="verdict">{{ result[0] }}</p>
+  {% for name, p in result[1].items() %}<label class="bar">{{ name }}: {{ p }}%<progress max="100" value="{{ p }}"></progress></label>{% endfor %}
+{% else %}<p class="note">Terima kasih. Hasil klasifikasi tampil setelah data latih mencukupi.</p>{% endif %}
+{% if low %}<h2>Aspek yang Anda nilai rendah</h2><ul>{% for i in low %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+<a class="btn" href="/">Kembali ke beranda</a>
+{% endblock %}
